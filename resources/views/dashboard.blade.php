@@ -89,3 +89,11 @@
 </div>
 
 @endsection
+
+@push('scripts')
+<style>
+    .hero-gradient{background:linear-gradient(135deg,#0d6efd 0%, #6f42c1 100%); color:white; border-radius:12px}
+    .method-card{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0));}
+</style>
+
+@endpush
