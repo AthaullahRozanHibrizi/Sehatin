@@ -16,7 +16,7 @@
                     Konsultasi dengan dokter berpengalaman kapan saja dan di mana saja. Mudah, cepat, dan terpercaya.
                 </p>
 
-                <a href="{{ route('doctors.list') }}" class="btn btn-info btn-lg px-4">
+                <a href="{{ route('doctors.list') }}" class="btn btn-cta btn-lg px-4">
                     Cari Dokter Sekarang
                 </a>
             </div>
@@ -92,10 +92,10 @@
                     <h5 class="fw-bold">{{ $doc->name }}</h5>
                     <p class="text-muted">{{ $doc->specialization }}</p>
 
-                    <a href="{{ route('appointments.create', $doc->id) }}"
-                       class="btn btn-outline-info btn-sm mt-2">
-                       Buat Janji →
-                    </a>
+                          <a href="{{ route('appointments.create', $doc->id) }}"
+                              class="btn btn-outline-primary btn-sm mt-2">
+                              Buat Janji →
+                          </a>
 
                 </div>
             </div>
@@ -111,7 +111,7 @@
     <h2 class="fw-bold text-white mb-3">Mulai Konsultasi Bersama Dokter Terbaik</h2>
     <p class="text-white mb-4">Sehatin selalu siap membantu kesehatan Anda kapan saja.</p>
 
-    <a href="{{ route('register') }}" class="btn btn-light btn-lg">
+    <a href="{{ route('register') }}" class="btn btn-cta btn-lg">
         Daftar Sekarang
     </a>
 </section>

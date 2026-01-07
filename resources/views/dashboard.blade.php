@@ -9,7 +9,7 @@
             <p class="text-muted mb-0">Ringkasan aktivitas dan riwayat janji temu Anda.</p>
         </div>
         <div>
-            <a href="{{ route('doctors.list') }}" class="btn btn-outline-primary">Cari Dokter</a>
+            <x-button href="{{ route('doctors.list') }}">Cari Dokter</x-button>
         </div>
     </div>
     <hr>
@@ -40,7 +40,7 @@
         <div class="card shadow-sm border-0">
             <div class="card-body">
                 <h6 class="text-muted mb-1">Aksi Cepat</h6>
-                <a href="{{ route('doctors.list') }}" class="btn btn-primary w-100">Cari Dokter</a>
+                <x-button href="{{ route('doctors.list') }}" class="w-100">Cari Dokter</x-button>
             </div>
         </div>
     </div>
@@ -77,13 +77,13 @@
                                 <td>{{ $a->doctor->name ?? '-' }}</td>
                                 <td>{{ $a->schedule_date }}</td>
                                 <td>{{ $a->schedule_time }}</td>
-                                <td><span class="badge bg-info text-dark">{{ ucfirst($a->status) }}</span></td>
+                                <td><span class="badge bg-primary text-white">{{ ucfirst($a->status) }}</span></td>
                             </tr>
                         @endforeach
                     </tbody>
                 </table>
             </div>
-            <a href="{{ route('appointments.my') }}" class="btn btn-outline-primary btn-sm mt-2">Lihat semua janji temu</a>
+            <x-button href="{{ route('appointments.my') }}" class="btn-sm mt-2">Lihat semua janji temu</x-button>
         @endif
     </div>
 </div>
@@ -92,8 +92,13 @@
 
 @push('scripts')
 <style>
-    .hero-gradient{background:linear-gradient(135deg,#0d6efd 0%, #6f42c1 100%); color:white; border-radius:12px}
-    .method-card{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0));}
+    .hero-gradient {
+        background: linear-gradient(135deg, #0d6efd 0%, #6f42c1 100%);
+        color: white;
+        border-radius: 12px;
+    }
+    .method-card {
+        background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0));
+    }
 </style>
-
 @endpush

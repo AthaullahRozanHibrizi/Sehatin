@@ -1,216 +1,139 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sehatin</title>
+
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <style>
+        :root{
+            --primary: #0b76ff;
+            --muted: #6c757d;
+            --card-radius: 12px;
+        }
+
+        html,body{font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;}
+
         body {
-            background: #f9f9f9;
+            background: #f6f8fb;
+            color: #212529;
         }
-        .navbar-brand {
-            font-weight: 700;
-            font-size: 1.25rem;
-            color: #0d6efd;
+
+        .navbar-brand {font-weight:700; font-size:1.15rem; color:var(--primary)}
+
+        .navbar {background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0.9));}
+        .navbar .nav-link{color:#4b5563}
+
+        .btn-cta {background: var(--primary); border-color: var(--primary); color: #fff}
+        .btn-cta:hover {background:#0964d9}
+
+        .card {border-radius: var(--card-radius);}
+        .feature-card {border:0}
+
+        .hero-section {
+            background: linear-gradient(90deg, rgba(11,118,255,0.12), rgba(11,118,255,0.04));
+            padding: 3.5rem 0;
+            border-radius: 18px;
         }
+
+        .hero-img {max-height:320px}
+
+        .doctor-card img {border:6px solid #fff}
+
+        footer{background:#0f1724;color:#cbd5e1}
+        footer a{color:#cbd5e1}
+
+        /* Dark mode */
+        body.dark {
+            background: #071028;
+            color: #e6eef8;
+        }
+        body.dark .navbar {background: rgba(8,10,20,0.6) !important}
+        body.dark footer{background:#050812}
+
+        .container.my-4{max-width:1100px}
     </style>
 
-    <style>
-    body.dark {
-        background: #0f0f0f;
-        color: #eaeaea;
-    }
-
-    .navbar,
-    .card,
-    .table,
-    .dropdown-menu {
-        transition: 0.3s;
-    }
-
-    /* Brand adjustments */
-    .btn-primary {
-        background-color: #0d6efd;
-        border-color: #0d6efd;
-    }
-
-    .card {
-        border-radius: 12px;
-    }
-
-    .container.my-4 {
-        max-width: 1100px;
-    }
-
-    body.dark .navbar {
-        background: #1a1a1a !important;
-    }
-
-    body.dark .card {
-        background: #1c1c1c;
-        color: white;
-    }
-
-    body.dark .table {
-        color: white;
-    }
-
-    body.dark .hero-section {
-        background: #212121;
-    }
-    </style>
-
-
+    @stack('head')
 </head>
 
 <body>
 
-<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+<nav class="navbar navbar-expand-lg shadow-sm">
     <div class="container">
-        <a class="navbar-brand" href="/">Sehatin</a>
+        <a class="navbar-brand d-flex align-items-center" href="/">
+            <img src="/images/logo.png" alt="Sehatin" style="height:34px;margin-right:10px;object-fit:contain">Sehatin
+        </a>
 
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
             <span class="navbar-toggler-icon"></span>
         </button>
 
         <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="navbar-nav ms-auto">
-                <li class="nav-item">
-        <button id="darkToggle" class="btn btn-sm btn-outline-secondary ms-2">
-            🌙
-         </button>
-            </li>
-
+            <ul class="navbar-nav ms-auto align-items-center">
+                <li class="nav-item me-2 d-none d-md-block">
+                    <form action="{{ route('doctors.list') }}" class="d-flex">
+                        <input class="form-control form-control-sm rounded-pill me-2" type="search" placeholder="Cari dokter atau spesialis" aria-label="Search">
+                        <button class="btn btn-sm btn-outline-secondary" type="submit"><i class="bi bi-search"></i></button>
+                    </form>
+                </li>
 
                 @auth
                     @if(auth()->user()->role === 'admin')
-                        <li class="nav-item">
-                            <a class="nav-link" href="{{ route('admin.dashboard') }}">Admin</a>
-                        </li>
+                        <li class="nav-item"><a class="nav-link" href="{{ route('admin.dashboard') }}">Admin</a></li>
                     @endif
-
+                    <li class="nav-item"><a class="nav-link" href="{{ route('doctors.list') }}">Dokter</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ route('appointments.my') }}">Janji Saya</a></li>
                     <li class="nav-item">
-                        <a class="nav-link" href="{{ route('doctors.list') }}">Dokter</a>
+                        <form method="POST" action="{{ route('logout') }}">@csrf<button class="btn btn-link nav-link">Logout</button></form>
                     </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ route('appointments.my') }}">Janji Temu Saya</a>
-                    </li>
-
-                    <li class="nav-item">
-                        <form method="POST" action="{{ route('logout') }}">
-                            @csrf
-                            <button class="btn btn-link nav-link">Logout</button>
-                        </form>
-                    </li>
-
-
                 @else
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ route('login') }}">Login</a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ route('register') }}">Register</a>
-                    </li>
+                    <li class="nav-item"><a class="nav-link" href="{{ route('login') }}">Login</a></li>
+                    <li class="nav-item"><a class="nav-link btn btn-sm btn-cta ms-2" href="{{ route('register') }}">Daftar</a></li>
                 @endauth
 
+                <li class="nav-item ms-3">
+                    <button id="darkToggle" class="btn btn-sm btn-outline-secondary">
+                        <i class="bi bi-moon-stars"></i>
+                    </button>
+                </li>
             </ul>
         </div>
     </div>
 </nav>
 
-<div class="container my-4">
+<main class="container my-4">
     @yield('content')
-</div>
+</main>
 
 <!-- Bootstrap JS -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
-<!-- IMPORTANT FOR MIDTRANS -->
 @yield('scripts')
 
 <script>
-    // Ambil mode dari localStorage
-    const currentTheme = localStorage.getItem("theme");
+    (function(){
+        const body = document.body;
+        const toggle = document.getElementById('darkToggle');
+        const theme = localStorage.getItem('theme');
 
-    if (currentTheme === "dark") {
-        document.body.classList.add("dark-mode");
-    }
+        if(theme === 'dark') body.classList.add('dark');
 
-    document.getElementById("darkModeToggle").onclick = function() {
-        document.body.classList.toggle("dark-mode");
-
-        if (document.body.classList.contains("dark-mode")) {
-            localStorage.setItem("theme", "dark");
-        } else {
-            localStorage.setItem("theme", "light");
-        }
-    };
-</script>
-<footer class="mt-5 bg-dark text-white pt-5 pb-4">
-    <div class="container">
-        <div class="row">
-
-            <!-- Logo & Deskripsi -->
-            <div class="col-md-4 mb-3">
-                <h3 class="fw-bold">Sehatin</h3>
-                <p>Aplikasi layanan kesehatan digital yang membantu Anda menemukan dokter, membuat janji temu, dan mengelola kesehatan secara efisien.</p>
-            </div>
-
-            <!-- Menu -->
-            <div class="col-md-4 mb-3">
-                <h5 class="fw-bold mb-3">Navigasi</h5>
-                <ul class="list-unstyled">
-                    <li><a href="/" class="text-white-50">Beranda</a></li>
-                    <li><a href="/browse-doctors" class="text-white-50">Dokter</a></li>
-                    <li><a href="/my-appointments" class="text-white-50">Janji Temu Saya</a></li>
-                    <li><a href="/about" class="text-white-50">Tentang Kami</a></li>
-                    <li><a href="/contact" class="text-white-50">Kontak</a></li>
-                </ul>
-            </div>
-
-            <!-- Kontak -->
-            <div class="col-md-4 mb-3">
-                <h5 class="fw-bold mb-3">Hubungi Kami</h5>
-                <p class="text-white-50 mb-1">Email: support@sehatin.com</p>
-                <p class="text-white-50 mb-1">WhatsApp: 0812-3456-7890</p>
-
-                <div class="mt-3">
-                    <a href="#" class="text-white me-3 fs-3"><i class="bi bi-facebook"></i></a>
-                    <a href="#" class="text-white me-3 fs-3"><i class="bi bi-instagram"></i></a>
-                    <a href="#" class="text-white fs-3"><i class="bi bi-twitter"></i></a>
-                </div>
-            </div>
-
-        </div>
-
-        <hr class="border-secondary mt-4">
-
-        <p class="text-center text-white-50">© 2025 Sehatin. All rights reserved.</p>
-    </div>
-</footer>
-
-<script>
-    const toggle = document.getElementById('darkToggle');
-    const body = document.body;
-
-    // Load saved mode saat buka web
-    if(localStorage.getItem('dark') === 'true'){
-        body.classList.add('dark');
-    }
-
-    toggle.addEventListener('click', () => {
-        body.classList.toggle('dark');
-        localStorage.setItem('dark', body.classList.contains('dark'));
-    });
+        toggle.addEventListener('click', function(){
+            body.classList.toggle('dark');
+            localStorage.setItem('theme', body.classList.contains('dark') ? 'dark' : 'light');
+        });
+    })();
 </script>
 
+<x-footer />
 
 </body>
 </html>
